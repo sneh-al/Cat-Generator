@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@import 'tw-animate-css';
+
+
+:root {
+  /* PurrPix Design System - Surface Colors */
+  --surface: #f8f9ff;
+  --surface-dim: #d0dbed;
+  --surface-bright: #f8f9ff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #eff4ff;
+  --surface-container: #e6eeff;
+  --surface-container-high: #dee9fc;
+  --surface-container-highest: #d9e3f6;
+  --surface-variant: #d9e3f6;
+
+  /* PurrPix Design System - Content Colors */
+  --on-surface: #121c2a;
+  --on-surface-variant: #5a4138;
+  --inverse-surface: #27313f;
+  --inverse-on-surface: #eaf1ff;
+
+  /* PurrPix Design System - Primary */
+  --primary: #a33900;
+  --on-primary: #ffffff;
+  --primary-container: #cc4900;
+  --on-primary-container: #fffbff;
+  --inverse-primary: #ffb599;
+  --primary-fixed: #ffdbce;
+  --primary-fixed-dim: #ffb599;
+  --on-primary-fixed: #370e00;
+  --on-primary-fixed-variant: #7f2b00;
+
+  /* PurrPix Design System - Secondary */
+  --secondary: #645d5b;
+  --on-secondary: #ffffff;
+  --secondary-container: #ebe0de;
+  --on-secondary-container: #6a6361;
+  --secondary-fixed: #ebe0de;
+  --secondary-fixed-dim: #cec4c3;
+  --on-secondary-fixed: #1f1a1a;
+  --on-secondary-fixed-variant: #4c4544;
+
+  /* PurrPix Design System - Tertiary */
+  --tertiary: #005da8;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #0076d2;
+  --on-tertiary-container: #fdfcff;
+  --tertiary-fixed: #d4e3ff;
+  --tertiary-fixed-dim: #a4c9ff;
+  --on-tertiary-fixed: #001c39;
+  --on-tertiary-fixed-variant: #004883;
+
+  /* PurrPix Design System - Error */
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
+
+  /* PurrPix Design System - Outline & Border */
+  --outline: #8e7166;
+  --outline-variant: #e2bfb2;
+  --surface-tint: #a73a00;
+
+  /* PurrPix Design System - Background */
+  --background: #f8f9ff;
+  --on-background: #121c2a;
+
+  /* PurrPix Design System - Additional Colors */
+  --burnt-orange: #9A3412;
+  --soft-clay: #C2410C;
+  --cream-bg: #FAFAF9;
+  --glass-white: rgba(255, 255, 255, 0.7);
+
+  /* PurrPix Design System - Typography */
+  --font-display-lg: 'Plus Jakarta Sans';
+  --font-body: 'Be Vietnam Pro';
+
+  /* PurrPix Design System - Spacing */
+  --spacing-container-max: 1280px;
+  --spacing-gutter: 24px;
+  --spacing-margin-mobile: 16px;
+  --spacing-stack-sm: 8px;
+  --spacing-stack-md: 16px;
+  --spacing-stack-lg: 32px;
+  --spacing-section-gap: 80px;
+
+  /* PurrPix Design System - Rounded */
+  --rounded-sm: 0.25rem;
+  --rounded: 0.5rem;
+  --rounded-md: 0.75rem;
+  --rounded-lg: 1rem;
+  --rounded-xl: 1.5rem;
+  --rounded-full: 9999px;
+
+  /* Shadcn/UI Theme Variables */
+  --card: #ffffff;
+  --card-foreground: #121c2a;
+  --popover: #ffffff;
+  --popover-foreground: #121c2a;
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #121c2a;
+  --muted: #ebe0de;
+  --muted-foreground: #645d5b;
+  --accent: #e6eeff;
+  --accent-foreground: #121c2a;
+  --destructive: #ba1a1a;
+  --destructive-foreground: #ffffff;
+  --border: #e2bfb2;
+  --input: #e2bfb2;
+  --ring: #a33900;
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.141 0.005 285.823);
+  --sidebar-primary: oklch(0.21 0.006 285.885);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.871 0.006 286.286);
+}
+
+
+@theme inline {
+  --font-sans: 'Be Vietnam Pro', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--on-background);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary-container);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: var(--rounded-sm);
+  --radius-md: var(--rounded-md);
+  --radius-lg: var(--rounded-lg);
+  --radius-xl: var(--rounded-xl);
+  --radius-full: var(--rounded-full);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@utility content-visibility-auto {
+  content-visibility: auto;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.28;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.8), transparent 34%),
+    radial-gradient(circle at 78% 26%, rgba(234, 88, 12, 0.08), transparent 42%),
+    radial-gradient(circle at 42% 82%, rgba(163, 57, 0, 0.06), transparent 36%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(rgba(234, 88, 12, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(234, 88, 12, 0.02) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 78%);
+}
+
+a {
+  color: var(--primary);
+  text-decoration-color: rgba(163, 57, 0, 0.4);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--primary-container);
+}
+
+code {
+  font-size: 0.9em;
+  border: 1px solid var(--outline);
+  background: color-mix(in oklab, var(--glass-white) 82%, white 18%);
+  border-radius: 7px;
+  padding: 2px 7px;
+}
+
+pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.prose pre {
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+  background: #1d2e45;
+  color: #e8efff;
+}
+
+.page-wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.display-title {
+  font-family: 'Plus Jakarta Sans', var(--font-display), sans-serif;
+}
+
+.island-shell {
+  border: 1px solid var(--outline);
+  background: linear-gradient(165deg, var(--glass-white), var(--surface));
+  box-shadow:
+    0 1px 0 var(--surface-tint) inset,
+    0 22px 44px rgba(163, 57, 0, 0.08),
+    0 6px 18px rgba(18, 28, 42, 0.06);
+  backdrop-filter: blur(4px);
+}
+
+.feature-card {
+  background: linear-gradient(165deg, color-mix(in srgb, var(--glass-white) 93%, white 7%), var(--surface));
+  box-shadow:
+    0 1px 0 var(--surface-tint) inset,
+    0 18px 34px rgba(163, 57, 0, 0.08),
+    0 4px 14px rgba(18, 28, 42, 0.06);
+}
+
+.feature-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 35%, var(--outline));
+}
+
+button,
+.island-shell,
+a {
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.island-kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.69rem;
+  color: var(--primary-container);
+}
+
+.nav-link {
+  position: relative;
+  text-decoration: none;
+  color: var(--on-surface-variant);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--primary), var(--primary-container));
+  transition: transform 170ms ease;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  color: var(--on-surface);
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  transform: scaleX(1);
+}
+
+.rise-in {
+  animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--outline);
+  background: color-mix(in oklab, var(--glass-white) 84%, transparent 16%);
+}
+
+@layer base {
+  * {
+    @apply border-input outline-ring/50 ;
+  }
+  p {
+    color: var(--on-primary-fixed);
+  }
+}
+/* 
+
+@keyframes move-out {
+  from {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes move-in {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+ */
+::view-transition-group(root) {
+  animation: none;
+}
+
+/* Apply the custom animation to the old and new page states */
+/* ==========================================
+   1. LAYOUT ISOLATION (Prevents Layout Shift)
+   ========================================== */
+::view-transition-group(main-content) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Force container strictness during transitions */
+  overflow: hidden; 
+}
+
+/* Layer the snapshots directly on top of each other */
+::view-transition-old(main-content),
+::view-transition-new(main-content) {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  contain-intrinsic-size: 100%;
+}
+
+/* ==========================================
+   2. DIRECTION AWARE SLIDES
+   ========================================== */
+
+/* --- Case A: Moving Forward (Slide Left) --- */
+:root:has-view-transition-type(slide-left) {
+  ::view-transition-old(main-content) {
+    animation: slide-to-left 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  ::view-transition-new(main-content) {
+    animation: slide-from-right 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+/* --- Case B: Moving Backward (Slide Right) --- */
+:root:has-view-transition-type(slide-right) {
+  ::view-transition-old(main-content) {
+    animation: slide-to-right 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  ::view-transition-new(main-content) {
+    animation: slide-from-left 0.35s cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+
+/* ==========================================
+   3. ANIMATION KEYFRAMES
+   ========================================== */
+@keyframes slide-to-left {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(-100%); opacity: 0; }
+}
+@keyframes slide-from-right {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slide-to-right {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(100%); opacity: 0; }
+}
+@keyframes slide-from-left {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+
+::view-transition-group(shared-card-image) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+
+@view-transition {
+  navigation: auto;
+  types: slide;
+}
+
+@keyframes slideIn {
+  from {
+    translate: 100% 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes slideOut {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 100% 0;
+  }
+}
